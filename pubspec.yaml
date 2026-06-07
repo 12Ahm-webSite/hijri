@@ -9,7 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  hijri: ^3.0.0
+  flutter_localizations:
+    sdk: flutter
+  hijri: ^3.0.1
   home_widget: ^0.7.0
   google_fonts: ^6.0.0
 
