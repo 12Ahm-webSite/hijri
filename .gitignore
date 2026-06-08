@@ -1,0 +1,67 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.project
+.directory
+.trash
+.project
+.settings/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.antigravityignore
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Android
+.gradle/
+local.properties
+**/flutter_bootstrap.js
+**/flutter_service_worker.js
+**/generated_plugin_registrant.dart
+*.ap_
+*.co
+*.apk
+*.aab
+*.dex
+*.key
+*.jks
+*.keystore
+*key.properties
+implementation_plan.md
+
+
+# iOS/macOS
+Pods/
+.symlinks/
+*.flutter-plugins
+*.flutter-plugins-dependencies
+Runner/GeneratedPluginRegistrant.h
+Runner/GeneratedPluginRegistrant.m
+Runner/generated_plugin_registrant.g.dart
+DerivedData/
+*.moved-aside
+*.xcuserstate
+*.xcworkspace
+!default.mode1v3
+!default.mode2v3
+!default.perspectivev3
+!default.pbxuser
+
+# Web
+.web_assets/
