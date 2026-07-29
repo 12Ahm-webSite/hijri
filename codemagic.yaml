@@ -1,0 +1,63 @@
+workflows:
+  ios_unsigned_test_build:
+    name: iOS unsigned test build
+    instance_type: mac_mini_m1
+    max_build_duration: 60
+
+    environment:
+      vars:
+        LC_ALL: en_US.UTF-8
+        LANG: en_US.UTF-8
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Get Flutter dependencies
+        script: |
+          flutter pub get
+
+      - name: Install CocoaPods
+        script: |
+          # تثبيت حزم CocoaPods للآيفون لضمان عدم فشل المكتبات
+          cd ios && pod install
+
+      - name: Build unsigned iOS release
+        script: |
+          flutter build ios --release --no-codesign
+
+      - name: Create unsigned IPA from Runner.app
+        script: |
+          set -e
+          APP_CANDIDATES=(
+            "$CM_BUILD_DIR/build/ios/iphoneos/Runner.app"
+            "$CM_BUILD_DIR/build/ios/Release-iphoneos/Runner.app"
+          )
+          OUTPUT_DIR="$CM_BUILD_DIR/build/ios/ipa"
+          APP_PATH=""
+
+          for candidate in "${APP_CANDIDATES[@]}"; do
+            if [ -d "$candidate" ]; then
+              APP_PATH="$candidate"
+              break
+            fi
+          done
+
+          if [ -z "$APP_PATH" ]; then
+            echo "Expected app bundle was not found in the usual build locations"
+            exit 1
+          fi
+
+          echo "Using app bundle at: $APP_PATH"
+          mkdir -p "$OUTPUT_DIR/Payload"
+          cp -R "$APP_PATH" "$OUTPUT_DIR/Payload/Runner.app"
+          cd "$OUTPUT_DIR"
+          zip -r "Runner.ipa" Payload
+          
+          # تنظيف مجلد Payload المؤقت لتنظيف الـ Artifacts
+          rm -rf Payload
+          
+          echo "IPA created successfully at $OUTPUT_DIR/Runner.ipa"
+
+    artifacts:
+      - build/ios/ipa/Runner.ipa
